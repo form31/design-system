@@ -11,10 +11,12 @@ export default defineConfig({
   // come with the repository's pinned packages.
   snapshotPathTemplate: "pictures/approved/{arg}-{projectName}{ext}",
   forbidOnly: true,
+  // Two computers draw the edges of some letters a little differently: 84
+  // pixels at most between a cloud thread and CI on 2027-01-01.
+  expect: { toHaveScreenshot: { maxDiffPixels: 150 } },
   use: {
     baseURL: `http://localhost:${port}`,
-    // At twice the size and without hinting, text has the same width on every
-    // computer, whatever its font settings are.
+    // At twice the size and without hinting, text has the same width on both.
     deviceScaleFactor: 2,
     launchOptions: { args: ["--font-render-hinting=none"] },
   },
