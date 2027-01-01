@@ -1,0 +1,106 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* SPDX-FileCopyrightText: The Form 31 Authors */
+
+/* The layout of the reference site. It uses only the tokens. */
+header {
+  padding: var(--form31-space-4) var(--form31-space-5);
+}
+
+header p {
+  font-family: var(--form31-font-title);
+  font-size: var(--form31-size-heading);
+  font-weight: 900;
+}
+
+main {
+  display: grid;
+  gap: var(--form31-space-8);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--form31-space-7) var(--form31-space-5) var(--form31-space-8);
+}
+
+section,
+section > div:first-child {
+  display: grid;
+  gap: var(--form31-space-3);
+}
+
+.intro {
+  display: grid;
+  gap: var(--form31-space-3);
+  max-width: 68ch;
+}
+
+section {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: var(--form31-space-5);
+}
+
+section > div:first-child {
+  grid-column: 1 / -1;
+  max-width: 68ch;
+}
+
+.example {
+  display: grid;
+  gap: var(--form31-space-4);
+  align-content: start;
+  min-width: 0;
+  border: var(--form31-rule) solid var(--form31-color-edge);
+  padding: var(--form31-space-5);
+}
+
+.example ul {
+  display: grid;
+  gap: var(--form31-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.example li {
+  display: grid;
+  grid-template-columns: 64px 104px minmax(0, 1fr);
+  gap: var(--form31-space-3);
+  align-items: center;
+  font-size: var(--form31-size-small);
+  line-height: 1.3;
+}
+
+.swatch {
+  height: 32px;
+  border: var(--form31-rule) solid var(--form31-color-edge);
+}
+
+.bar {
+  height: 16px;
+  background: var(--form31-color-ink);
+}
+
+.ground {
+  display: grid;
+  gap: var(--form31-space-2);
+  justify-items: start;
+  padding: var(--form31-space-4);
+}
+
+.ground.edged {
+  border: var(--form31-rule) solid var(--form31-color-edge);
+}
+
+.example pre {
+  overflow-x: auto;
+  margin: 0;
+}
+
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--form31-space-1) var(--form31-space-5);
+}
+
+.ring {
+  outline: var(--form31-focus) solid var(--form31-focus-color, var(--form31-color-carbon));
+  outline-offset: var(--form31-focus);
+}

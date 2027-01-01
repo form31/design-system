@@ -1,0 +1,79 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- SPDX-FileCopyrightText: The Form 31 Authors -->
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form 31 design system</title>
+<link rel="stylesheet" href="../styles/index.css">
+<link rel="stylesheet" href="reference.css">
+<script type="module" src="reference.js"></script>
+</head>
+<body>
+<header class="form31-steel"><p>Form 31 design system</p></header>
+<main>
+<div class="intro">
+<h1>Reference</h1>
+<p class="form31-lead">What every site of Form 31 is made from, in the light and the dark theme. A page uses these parts and sets no color, font or corner of its own.</p>
+</div>
+
+<section>
+<div>
+<h2>Color</h2>
+<p>Each color has one job. Use the custom property, such as <code>var(--form31-color-ink)</code>, never the value.</p>
+</div>
+<template data-example="color"><ul data-fill="colors"></ul></template>
+</section>
+
+<section>
+<div>
+<h2>Grounds</h2>
+<p>What things are on. Canary is only for what needs the person next, and keeps its light colors in the dark theme. The focus ring is carbon, and white on steel.</p>
+</div>
+<template data-example="grounds">
+<div class="ground"><p>On the page</p><p class="form31-muted">Secondary text</p><a class="ring" href="#focus">With the focus ring</a></div>
+<div class="ground form31-sheet edged"><p>On a sheet</p><p class="form31-muted">Secondary text</p><a class="ring" href="#focus">With the focus ring</a></div>
+<div class="ground form31-canary"><p>On canary</p><p class="form31-muted">Secondary text</p><a class="ring" href="#focus">With the focus ring</a></div>
+<div class="ground form31-steel"><p>On steel</p><a class="ring" href="#focus">With the focus ring</a></div>
+</template>
+</section>
+
+<section>
+<div>
+<h2>Type</h2>
+<p>Besley is for the titles of pages, cards and reports. Libre Franklin is for everything else. Courier Prime is only for the entries on a report, and Fira Code only for code, logs and terminal output.</p>
+</div>
+<template data-example="type">
+<h1>Stop duplicate refunds</h1>
+<p class="form31-lead">A lead says in a sentence or two what the page is about.</p>
+<h2>A heading in a page</h2>
+<p>Text is set in Libre Franklin at 17 pixels, with <a href="#link">links underlined</a>.</p>
+<p class="form31-small form31-muted">Small and secondary text</p>
+<p class="form31-entry">M. Alvarez, 2:14 PM</p>
+<pre><code>if got != want { return a =&gt; b }</code></pre>
+<pre class="form31-output">ok  acme.dev/billing  2.114s  =&gt; passed</pre>
+</template>
+</section>
+
+<section>
+<div>
+<h2>Status colors</h2>
+<p>A status always has a word, so it never relies on its color.</p>
+</div>
+<template data-example="status">
+<div class="words"><strong style="color:var(--form31-color-carbon)">Running</strong><strong style="color:var(--form31-color-passed)">Passed</strong><strong style="color:var(--form31-color-failed)">Failed</strong><span class="form31-muted">Queued</span></div>
+</template>
+</section>
+
+<section>
+<div>
+<h2>Space</h2>
+<p>Group things with space first. Rules and edges are for cards, fields, reports and timetables.</p>
+</div>
+<template data-example="space"><ul data-fill="spaces"></ul></template>
+</section>
+</main>
+</body>
+</html>

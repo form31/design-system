@@ -1,0 +1,55 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* SPDX-FileCopyrightText: The Form 31 Authors */
+
+/* The values of brand/ui.md in the design repository. A page follows the
+   person's theme. data-theme="light" or "dark" on an element sets the theme of
+   everything in it. */
+:root {
+  color-scheme: light dark;
+
+  --form31-color-page: light-dark(#EEF2F0, #101815);
+  --form31-color-sheet: light-dark(#FFFFFF, #1B2823);
+  --form31-color-ink: light-dark(#15191A, #EDF2EF);
+  --form31-color-on-ink: light-dark(#FFFFFF, #101815);
+  --form31-color-muted: light-dark(#4C5653, #A8B5AF);
+  --form31-color-edge: light-dark(#6F7C76, #82928B);
+  --form31-color-line: light-dark(#AEB9B4, #43524B);
+  --form31-color-carbon: light-dark(#26327F, #AEBBFF);
+  --form31-color-passed: light-dark(#1E6A3C, #86D3A0);
+  --form31-color-failed: light-dark(#A3201B, #FF9E94);
+  --form31-color-accent: light-dark(#1F362E, #86D3A0);
+  --form31-color-steel: #1F362E;
+  --form31-color-on-steel: #FFFFFF;
+  --form31-color-canary: #F7E36F;
+  --form31-color-canary-edge: #8A7412;
+  --form31-color-copy-1: light-dark(#FFFFFF, #33433C);
+  --form31-color-copy-2: light-dark(#DCE9DA, #26352F);
+
+  --form31-font-title: "Besley", Rockwell, Georgia, serif;
+  --form31-font-text: "Libre Franklin", Arial, sans-serif;
+  --form31-font-entry: "Courier Prime", "Courier New", monospace;
+  --form31-font-code: "Fira Code", Consolas, monospace;
+
+  --form31-size-opening: clamp(42px, 5.4vw, 70px);
+  --form31-size-title: clamp(36px, 4.4vw, 50px);
+  --form31-size-heading: 23px;
+  --form31-size-lead: 19px;
+  --form31-size-text: 17px;
+  --form31-size-small: 15px;
+  --form31-size-code: 14px;
+
+  --form31-space-1: 4px;
+  --form31-space-2: 8px;
+  --form31-space-3: 12px;
+  --form31-space-4: 16px;
+  --form31-space-5: 24px;
+  --form31-space-6: 32px;
+  --form31-space-7: 48px;
+  --form31-space-8: 64px;
+
+  --form31-control: 48px;
+  --form31-rule: 1px;
+  --form31-rule-control: 2px;
+  --form31-rule-heavy: 3px;
+  --form31-focus: 3px;
+}

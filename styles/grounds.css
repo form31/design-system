@@ -1,0 +1,37 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* SPDX-FileCopyrightText: The Form 31 Authors */
+
+/* What things are on. Each ground sets its text color again, because a color
+   that is inherited keeps the theme of the element it was set on. */
+[data-theme] {
+  background: var(--form31-color-page);
+  color: var(--form31-color-ink);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+.form31-sheet {
+  background: var(--form31-color-sheet);
+  color: var(--form31-color-ink);
+}
+
+/* Only what needs the person next. It is the same in both themes. */
+.form31-canary {
+  background: var(--form31-color-canary);
+  color: var(--form31-color-ink);
+  color-scheme: light;
+}
+
+/* The top bar and the homepage's opening. */
+.form31-steel {
+  --form31-focus-color: var(--form31-color-on-steel);
+
+  background: var(--form31-color-steel);
+  color: var(--form31-color-on-steel);
+}
