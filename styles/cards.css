@@ -1,0 +1,44 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* SPDX-FileCopyrightText: The Form 31 Authors */
+
+/* A card, on .form31-sheet or .form31-canary. */
+.form31-card {
+  display: grid;
+  gap: var(--form31-space-3);
+  align-content: start;
+  border: var(--form31-rule) solid var(--form31-color-edge);
+  padding: var(--form31-space-5);
+}
+
+.form31-card.form31-canary {
+  border-color: var(--form31-color-canary-edge);
+}
+
+.form31-card-title {
+  font-family: var(--form31-font-title);
+  font-size: var(--form31-size-card);
+  font-weight: 900;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.form31-card .form31-actions {
+  margin-top: var(--form31-space-3);
+}
+
+/* The two copies under a card that waits for the person, each with an edge.
+   The margin keeps them clear of what comes next. */
+.form31-card-waiting {
+  --copy: var(--form31-color-copy-1);
+
+  margin: 0 12px 12px 0;
+  box-shadow:
+    6px 6px 0 -1px var(--form31-color-copy-1),
+    6px 6px 0 0 var(--form31-color-edge),
+    12px 12px 0 -1px var(--copy),
+    12px 12px 0 0 var(--form31-color-edge);
+}
+
+.form31-card-waiting.form31-canary {
+  --copy: var(--form31-color-copy-2);
+}

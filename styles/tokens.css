@@ -32,6 +32,8 @@
 
   --form31-size-opening: clamp(42px, 5.4vw, 70px);
   --form31-size-title: clamp(36px, 4.4vw, 50px);
+  --form31-size-number: 38px;
+  --form31-size-card: 27px;
   --form31-size-heading: 23px;
   --form31-size-lead: 19px;
   --form31-size-text: 17px;

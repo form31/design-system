@@ -74,6 +74,54 @@
 </div>
 <template data-example="space"><ul data-fill="spaces"></ul></template>
 </section>
+<section>
+<div>
+<h2>Top bar and opening</h2>
+<p>The top bar is steel, with the name first and a canary line under the current page. The opening of the homepage is on the same steel. The main button on it is white.</p>
+</div>
+<template data-example="bar">
+<header class="form31-bar form31-steel"><a class="form31-bar-name" href="#top">Form 31</a><nav class="form31-bar-links"><a href="#work" aria-current="page">Work</a><a href="#docs">Docs</a></nav></header>
+<div class="ground form31-steel"><p class="form31-opening">Opening</p><a class="form31-button form31-button-primary" href="#start">Get started</a>
+<div class="form31-card form31-card-waiting form31-canary"><h3 class="form31-card-title">A card on steel</h3><div class="form31-actions"><a class="form31-button form31-button-primary" href="#review">Review and approve</a></div></div>
+</div>
+</template>
+</section>
+
+<section>
+<div>
+<h2>Buttons</h2>
+<p>A view has at most one primary button. When two actions are equal, both are secondary. A label is a verb and its object.</p>
+</div>
+<template data-example="buttons">
+<div class="form31-actions"><button class="form31-button form31-button-primary" type="button">Approve and merge</button><button class="form31-button" type="button">Send back</button><button class="form31-button form31-button-quiet" type="button">Read the diff</button></div>
+</template>
+</section>
+
+<section>
+<div>
+<h2>Cards</h2>
+<p>A card means that the person can act. It has two copies under it while it waits for the person. Once they have acted, one plain sheet is left. Only the card that needs the person next is yellow.</p>
+</div>
+<template data-example="cards">
+<article class="form31-card form31-card-waiting form31-canary"><p class="form31-small">Approval</p><h3 class="form31-card-title">Retry failed invoice exports</h3><p>The checks passed. The reviewer left one note for you to read.</p><div class="form31-actions"><button class="form31-button form31-button-primary" type="button">Review and approve</button></div></article>
+<article class="form31-card form31-card-waiting form31-sheet"><p class="form31-small">Question</p><h3 class="form31-card-title">Round tax per line or per invoice?</h3><div class="form31-actions"><button class="form31-button" type="button">Per line</button><button class="form31-button" type="button">Per invoice</button></div></article>
+<article class="form31-card form31-sheet"><h3 class="form31-card-title">Show tax on draft invoices</h3><p>Approved by J. Alvarez at 10:58 am.</p></article>
+</template>
+</section>
+
+<section>
+<div>
+<h2>Report</h2>
+<p>A report is what a finished change leaves behind. Labels are printed and entries are typed. One underline means that the tests cover a line, and two that a second model also agreed.</p>
+</div>
+<template data-example="report">
+<article class="form31-report form31-sheet">
+<header class="form31-report-head"><h3 class="form31-report-title">Retry failed invoice exports</h3><p class="form31-report-number"><span>Change</span> 418</p></header>
+<div class="form31-report-box"><h4>What this change does</h4><ul class="form31-report-lines"><li><span class="form31-entry form31-agreed">Retries an export that fails, up to five times.</span></li><li><span class="form31-entry form31-covered">Waits longer before each retry.</span></li></ul></div>
+<dl class="form31-signoffs"><div><dt>Written by</dt><dd class="form31-entry"><span>Claude Opus 5.6</span> <span>10:12 am</span></dd></div><div><dt>Reviewed by</dt><dd class="form31-entry"><span>GPT-6.2 Sol</span> <span>10:31 am</span></dd></div><div class="form31-approval"><dt>Approved by</dt><dd class="form31-entry"><span>J. Alvarez</span> <span>10:58 am</span></dd></div></dl>
+</article>
+</template>
+</section>
 </main>
 </body>
 </html>

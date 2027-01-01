@@ -1,0 +1,53 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* SPDX-FileCopyrightText: The Form 31 Authors */
+
+/* Buttons, and links that look like them. */
+.form31-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--form31-space-3) var(--form31-space-4);
+}
+
+.form31-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--form31-control);
+  border: var(--form31-rule-control) solid currentcolor;
+  padding: var(--form31-space-2) var(--form31-space-5);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.form31-button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.form31-button-primary {
+  border-color: var(--form31-color-ink);
+  background: var(--form31-color-ink);
+  color: var(--form31-color-on-ink);
+}
+
+/* White with ink text on steel, but not on a card that lies on steel. */
+.form31-steel .form31-button-primary:not(.form31-sheet *, .form31-canary *) {
+  color-scheme: light;
+  border-color: var(--form31-color-on-steel);
+  background: var(--form31-color-on-steel);
+  color: var(--form31-color-ink);
+}
+
+.form31-button-quiet {
+  border-color: transparent;
+  padding-inline: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
