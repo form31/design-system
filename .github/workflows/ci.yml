@@ -21,6 +21,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test
       - run: npm run spdx
+      - run: npx wrangler deploy --dry-run
 
   pictures:
     runs-on: ubuntu-24.04

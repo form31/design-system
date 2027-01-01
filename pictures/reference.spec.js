@@ -10,7 +10,7 @@ test.beforeEach(async ({ page }) => {
   page.on("request", (request) => {
     if (new URL(request.url()).hostname !== "localhost") elsewhere.push(request.url());
   });
-  await page.goto("/reference/index.html");
+  await page.goto("/");
   await page.locator("html[data-ready]").waitFor();
   await page.evaluate(() => document.fonts.ready);
   expect(elsewhere, "requests to another site").toEqual([]);
@@ -24,7 +24,7 @@ test("every example has a picture", async ({ page }) => {
 for (const name of examples) {
   for (const theme of ["light", "dark"]) {
     test(`${name} in the ${theme} theme looks as approved`, async ({ page }) => {
-      await expect(page.locator(`[data-picture="${name}-${theme}"]`)).toHaveScreenshot(`${name}-${theme}.png`);
+      await expect(page.locator(`[data-picture="${name}-${theme}"]`)).toHaveScreenshot(`${name}-${theme}.png`, { scale: "device" });
     });
   }
 }

@@ -11,7 +11,8 @@
     "./tokens.css": "./styles/tokens.css"
   },
   "scripts": {
-    "start": "node reference/serve.js",
+    "site": "node reference/build.js",
+    "start": "npm run --silent site && node reference/serve.js",
     "test": "node --test",
     "pictures": "playwright test",
     "pictures:approve": "playwright test --update-snapshots=all",
@@ -19,6 +20,10 @@
     "dco": "node checks/dco.js"
   },
   "devDependencies": {
-    "@playwright/test": "1.63.0"
+    "@playwright/test": "1.63.0",
+    "wrangler": "4.177.0"
+  },
+  "overrides": {
+    "ws": "8.23.0"
   }
 }

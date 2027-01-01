@@ -6,7 +6,7 @@ The parts that every site of Form 31 is made from. It follows [brand/ui.md](http
 |---|---|
 | `styles/` | Colors, type, spacing and grounds as plain CSS, for any page |
 | `fonts/` | The four fonts, with their licenses |
-| `reference/` | The reference site: each part in the light and the dark theme, with when to use it |
+| `reference/` | The reference site: each part in the light and the dark theme, with when to use it. It is served at design.form31.dev |
 | `pictures/` | The approved picture of each part, and the test that compares them |
 
 The React components come next.
@@ -37,5 +37,7 @@ npx playwright install chromium
 npm run pictures             # compares each part with its approved picture
 npm run pictures:approve     # writes the pictures again, after a change you want
 ```
+
+A merge to `main` deploys the reference site to design.form31.dev; `wrangler.jsonc` is its configuration.
 
 A pull request that changes a picture shows it before and after, and approving the pull request approves the picture.

@@ -11,9 +11,15 @@ export default defineConfig({
   // come with the repository's pinned packages.
   snapshotPathTemplate: "pictures/approved/{arg}-{projectName}{ext}",
   forbidOnly: true,
-  use: { baseURL: `http://localhost:${port}` },
+  use: {
+    baseURL: `http://localhost:${port}`,
+    // At twice the size and without hinting, text has the same width on every
+    // computer, whatever its font settings are.
+    deviceScaleFactor: 2,
+    launchOptions: { args: ["--font-render-hinting=none"] },
+  },
   webServer: {
-    command: "node reference/serve.js",
+    command: "npm start",
     env: { PORT: String(port) },
     url: `http://localhost:${port}/`,
   },

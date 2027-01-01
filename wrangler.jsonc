@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: The Form 31 Authors
+{
+  // Workers Builds deploys the reference site on each push to main. The name
+  // must match the Worker in the Cloudflare dashboard.
+  "name": "form31-design",
+  "compatibility_date": "2026-11-19",
+  "routes": [{ "pattern": "design.form31.dev", "custom_domain": true }],
+  "workers_dev": true,
+  "build": { "command": "node reference/build.js" },
+  "assets": { "directory": "./site" },
+  // Workers Builds runs `npx wrangler preview` for branches other than main,
+  // which needs this block, even when it is empty.
+  "previews": {},
+  "send_metrics": false
+}
