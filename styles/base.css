@@ -1,0 +1,98 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* SPDX-FileCopyrightText: The Form 31 Authors */
+
+/* Plain HTML in the look of Form 31. */
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--form31-color-page);
+  color: var(--form31-color-ink);
+  font-family: var(--form31-font-text);
+  font-size: var(--form31-size-text);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+.form31-opening {
+  font-family: var(--form31-font-title);
+  font-size: var(--form31-size-title);
+  font-weight: 900;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.form31-opening {
+  font-size: var(--form31-size-opening);
+  line-height: 1.02;
+}
+
+h2 {
+  font-size: var(--form31-size-heading);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+h3 {
+  font-size: var(--form31-size-text);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+code,
+pre {
+  font-family: var(--form31-font-code);
+  font-size: var(--form31-size-code);
+}
+
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+.form31-lead {
+  font-size: var(--form31-size-lead);
+  line-height: 1.45;
+}
+
+.form31-small {
+  font-size: var(--form31-size-small);
+}
+
+.form31-muted {
+  color: var(--form31-color-muted);
+}
+
+/* An entry on a report. Nothing else is set in this font. */
+.form31-entry {
+  color: var(--form31-color-carbon);
+  font-family: var(--form31-font-entry);
+  font-weight: 700;
+}
+
+/* Logs and terminal output show each character as it is. */
+.form31-output {
+  font-family: var(--form31-font-code);
+  font-size: var(--form31-size-code);
+  font-variant-ligatures: none;
+}
+
+:focus-visible {
+  outline: var(--form31-focus) solid var(--form31-focus-color, var(--form31-color-carbon));
+  outline-offset: var(--form31-focus);
+}

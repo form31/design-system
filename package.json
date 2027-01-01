@@ -1,0 +1,29 @@
+{
+  "name": "@form31/design-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The design system of Form 31: styles, components and a reference site",
+  "license": "Apache-2.0 AND OFL-1.1",
+  "type": "module",
+  "files": ["styles", "fonts", "LICENSE", "NOTICE"],
+  "exports": {
+    "./styles.css": "./styles/index.css",
+    "./tokens.css": "./styles/tokens.css"
+  },
+  "scripts": {
+    "site": "node reference/build.js",
+    "start": "npm run --silent site && node reference/serve.js",
+    "test": "node --test",
+    "pictures": "playwright test",
+    "pictures:approve": "playwright test --update-snapshots=all",
+    "spdx": "node checks/spdx.js",
+    "dco": "node checks/dco.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "wrangler": "4.177.0"
+  },
+  "overrides": {
+    "ws": "8.23.0"
+  }
+}
