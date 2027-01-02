@@ -59,11 +59,11 @@
 
 <section>
 <div>
-<h2>Status colors</h2>
-<p>A status always has a word, so it never relies on its color.</p>
+<h2>Status</h2>
+<p>A status always has a word, so it never relies on its color. Each has its own mark, which a screen reader skips. “Needs you” is shown by a card, not by a color.</p>
 </div>
 <template data-example="status">
-<div class="words"><strong style="color:var(--form31-color-carbon)">Running</strong><strong style="color:var(--form31-color-passed)">Passed</strong><strong style="color:var(--form31-color-failed)">Failed</strong><span class="form31-muted">Queued</span></div>
+<ul class="words"><li><strong class="form31-status-needs"><span aria-hidden="true">◆</span> Needs you</strong></li><li><strong class="form31-status-running"><span aria-hidden="true">●</span> Running</strong></li><li><strong class="form31-status-queued"><span aria-hidden="true">○</span> Queued</strong></li><li><strong class="form31-status-passed"><span aria-hidden="true">✓</span> Passed</strong></li><li><strong class="form31-status-failed"><span aria-hidden="true">×</span> Failed</strong></li><li><strong class="form31-status-cancelled"><span aria-hidden="true">■</span> Cancelled</strong></li></ul>
 </template>
 </section>
 
@@ -120,6 +120,80 @@
 <div class="form31-report-box"><h4>What this change does</h4><ul class="form31-report-lines"><li><span class="form31-entry form31-agreed">Retries an export that fails, up to five times.</span></li><li><span class="form31-entry form31-covered">Waits longer before each retry.</span></li></ul></div>
 <dl class="form31-signoffs"><div><dt>Written by</dt><dd class="form31-entry"><span>Claude Opus 5.6</span> <span>10:12 am</span></dd></div><div><dt>Reviewed by</dt><dd class="form31-entry"><span>GPT-6.2 Sol</span> <span>10:31 am</span></dd></div><div class="form31-approval"><dt>Approved by</dt><dd class="form31-entry"><span>J. Alvarez</span> <span>10:58 am</span></dd></div></dl>
 </article>
+</template>
+</section>
+
+<section class="wide">
+<div>
+<h2>Timetable</h2>
+<p>For lists of work. Each row is a change and each time is when a step started. What is running comes first, then what is up next. The names of the steps stay at the top while the list scrolls, so no box around it may scroll or hide what overflows.</p>
+</div>
+<template data-example="timetable">
+<div class="form31-timetable"><table role="table" aria-label="Work">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="form31-timetable-what">Time each step started</th><th role="columnheader" scope="col">Plan</th><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">Review</th><th role="columnheader" scope="col">Checks</th><th role="columnheader" scope="col">Merge</th></tr></thead>
+<tbody role="rowgroup"><tr role="row" class="form31-group"><th role="columnheader" scope="rowgroup" colspan="6">Running</th></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="#change">Remove the old export job</a><span class="form31-note"><strong class="form31-status-running">Running</strong> Merging. $4.05 spent</span></th><td role="cell">10:26</td><td role="cell">10:29</td><td role="cell">10:45</td><td role="cell">10:55</td><td role="cell" class="form31-at-running"><span class="form31-mark" aria-hidden="true">●</span><span class="form31-hidden">Running since</span> 11:03</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="#change">Stop duplicate refunds</a><span class="form31-note"><strong class="form31-status-failed">Failed</strong> 2 of 214 tests. Fixing them now. $12.10 spent</span></th><td role="cell">10:43</td><td role="cell" class="form31-at-running"><span class="form31-mark" aria-hidden="true">●</span><span class="form31-hidden">Running since</span> 11:01</td><td role="cell" class="form31-muted"><span aria-hidden="true">···</span><span class="form31-hidden">Not started</span></td><td role="cell" class="form31-at-failed"><span class="form31-mark" aria-hidden="true">×</span><span class="form31-hidden">Failed at</span> 10:59</td><td role="cell" class="form31-muted"><span aria-hidden="true">···</span><span class="form31-hidden">Not started</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="#change">Round tax per line</a><span class="form31-note"><strong class="form31-status-cancelled">Cancelled</strong> By you, at 11:20. $1.90 spent</span></th><td role="cell">10:55</td><td role="cell" class="form31-at-cancelled"><span class="form31-mark" aria-hidden="true">■</span><span class="form31-hidden">Cancelled at</span> 11:20</td><td role="cell" class="form31-muted"><span aria-hidden="true">···</span><span class="form31-hidden">Not started</span></td><td role="cell" class="form31-muted"><span aria-hidden="true">···</span><span class="form31-hidden">Not started</span></td><td role="cell" class="form31-muted"><span aria-hidden="true">···</span><span class="form31-hidden">Not started</span></td></tr>
+</tbody>
+<tbody role="rowgroup"><tr role="row" class="form31-group"><th role="columnheader" scope="rowgroup" colspan="6">Up next</th></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="#change">Add a discount field</a><span class="form31-note"><strong class="form31-status-cancelled">Queued</strong> Starts after Stop duplicate refunds</span></th><td role="cell" class="form31-muted"><span aria-hidden="true">···</span><span class="form31-hidden">Not started</span></td><td role="cell" class="form31-muted"><span aria-hidden="true">···</span><span class="form31-hidden">Not started</span></td><td role="cell" class="form31-muted"><span aria-hidden="true">···</span><span class="form31-hidden">Not started</span></td><td role="cell" class="form31-muted"><span aria-hidden="true">···</span><span class="form31-hidden">Not started</span></td><td role="cell" class="form31-muted"><span aria-hidden="true">···</span><span class="form31-hidden">Not started</span></td></tr>
+</tbody>
+</table></div>
+</template>
+</section>
+
+<section class="wide">
+<div>
+<h2>Timeline</h2>
+<p>For what happened to one change, oldest first, grouped by step. A step that work goes back to appears again. What a person did is bold. Anything sent back or failed says why in one line.</p>
+</div>
+<template data-example="timeline">
+<div class="form31-timeline"><table role="table" aria-label="What happened">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Time</th><th role="columnheader" scope="col">Step</th><th role="columnheader" scope="col">By</th><th role="columnheader" scope="col">Cost</th></tr></thead>
+<tbody role="rowgroup"><tr role="row" class="form31-group"><th role="columnheader" scope="rowgroup" colspan="4">Plan <span class="form31-note">9 minutes</span></th></tr>
+<tr role="row" class="form31-by-person"><td role="cell">10:43</td><td role="cell"><span class="form31-event">Spec confirmed</span></td><td role="cell" class="form31-note">J. Alvarez</td><td role="cell"></td></tr>
+<tr role="row"><td role="cell">10:47</td><td role="cell"><span class="form31-event">Plan written</span><a class="form31-small" href="#result">Read the plan</a></td><td role="cell" class="form31-note">Claude Opus 5.6</td><td role="cell">$1.40</td></tr>
+<tr role="row"><td role="cell">10:49</td><td role="cell"><span class="form31-event">Plan sent back</span><span class="form31-note">It didn’t say what happens when a refund is tried again.</span></td><td role="cell" class="form31-note">GPT-6.2 Sol</td><td role="cell">$0.50</td></tr>
+</tbody>
+<tbody role="rowgroup"><tr role="row" class="form31-group"><th role="columnheader" scope="rowgroup" colspan="4">Checks <span class="form31-note">2 minutes</span></th></tr>
+<tr role="row" class="form31-at-failed"><td role="cell">11:01</td><td role="cell"><span class="form31-event"><span aria-hidden="true">×</span> <span class="form31-hidden">Failed:</span> 2 of 214 tests failed</span><span class="form31-note">Both cover the same refund asked for twice at the same moment.</span><a class="form31-small" href="#result">See the two failures</a></td><td role="cell" class="form31-note">Your own CI</td><td role="cell"></td></tr>
+</tbody>
+<tbody role="rowgroup"><tr role="row" class="form31-group"><th role="columnheader" scope="rowgroup" colspan="4">Code, second try <span class="form31-note">2 minutes so far</span></th></tr>
+<tr role="row" class="form31-at-running"><td role="cell">11:01</td><td role="cell"><span class="form31-event"><span aria-hidden="true">●</span> <span class="form31-hidden">Running:</span> Fixing the two failed tests</span><span class="form31-note">It changes how a refund is locked while it is being paid.</span></td><td role="cell" class="form31-note">Claude Opus 5.6</td><td role="cell">$1.60</td></tr>
+</tbody>
+</table></div>
+</template>
+</section>
+
+<section class="wide">
+<div>
+<h2>Other tables</h2>
+<p>For rows that are not work. Costs are on the right. A column that can be sorted has a button with an arrow. An empty table says what is missing and why.</p>
+</div>
+<template data-example="table">
+<div class="form31-table"><table aria-label="Models">
+<thead><tr><th scope="col" aria-sort="descending"><button type="button">Model <span aria-hidden="true">↓</span></button></th><th scope="col" class="form31-number">Runs</th><th scope="col" class="form31-number">Cost</th></tr></thead>
+<tbody><tr><th scope="row">GPT-6.2 Sol</th><td class="form31-number">12</td><td class="form31-number">$8.15</td></tr><tr><th scope="row">Claude Opus 5.6</th><td class="form31-number">31</td><td class="form31-number">$104.60</td></tr></tbody>
+</table></div>
+<div class="form31-table"><table aria-label="Finished changes">
+<thead><tr><th scope="col">Change</th><th scope="col" class="form31-number">Cost</th></tr></thead>
+<tbody><tr><td colspan="2">No change has finished yet. A change is listed here once it merges.</td></tr></tbody>
+</table></div>
+</template>
+</section>
+
+<section class="wide">
+<div>
+<h2>Log</h2>
+<p>For the output of a run. A thin rule is where each batch of output began. Each match of a search has a carbon outline and the current one is filled. Long lines wrap unless the person turns that off.</p>
+</div>
+<template data-example="log">
+<div class="form31-log-tools"><div class="form31-search" role="search"><label for="log-search">Search</label><input class="form31-field" id="log-search" type="search" value="FAIL"><span role="status">2 of 3</span><button class="form31-button" type="button">Previous</button><button class="form31-button" type="button">Next</button></div><label class="form31-check"><input type="checkbox" checked> Wrap long lines</label></div>
+<section class="form31-log" aria-label="Log"><div class="form31-log-text form31-output" tabindex="0"><div class="form31-log-batch"><div class="form31-log-line" data-line="1"><span>form31-checks: running make test</span></div><div class="form31-log-line" data-line="2"><span>connecting to postgres://billing:[masked]@localhost:5432/billing_test</span></div><div class="form31-log-line" data-line="3"><span>ok    acme.dev/billing/export  2.114s</span></div></div><div class="form31-log-batch"><div class="form31-log-line" data-line="4"><span>--- <mark>FAIL</mark>: TestRefundAskedTwiceAtOnce (0.31s)</span></div><div class="form31-log-line" data-line="5"><span>    refund_test.go:142: 2 refunds were paid for invoice 2031, want 1</span></div><div class="form31-log-line" data-line="6"><span>--- <mark aria-current="true">FAIL</mark>: TestRefundRetriedWhilePaying (0.28s)</span></div><div class="form31-log-line" data-line="7"><span>    refund_test.go:188: the second request got status 200, want 409 because the first one still holds the invoice</span></div><div class="form31-log-line" data-line="8"><span><mark>FAIL</mark></span></div></div></div>
+<p class="form31-log-end"><span><strong class="form31-status-running"><span aria-hidden="true">●</span> Live</strong> New lines appear here as they are written.</span></p></section>
+<section class="form31-log" aria-label="Log with long lines not wrapped"><div class="form31-log-text form31-log-unwrapped form31-output" tabindex="0"><div class="form31-log-batch"><div class="form31-log-line" data-line="1"><span>refund_test.go:188: the second request got status 200, want 409 because the first one still holds the invoice, and the refund was paid twice to the same customer on the same day</span></div></div></div>
+<p class="form31-log-end"><span>The end of the log, 1 line</span></p></section>
 </template>
 </section>
 </main>

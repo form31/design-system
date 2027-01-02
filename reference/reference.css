@@ -20,8 +20,8 @@ main {
   padding: var(--form31-space-7) var(--form31-space-5) var(--form31-space-8);
 }
 
-section,
-section > div:first-child {
+main > section,
+main > section > div:first-child {
   display: grid;
   gap: var(--form31-space-3);
 }
@@ -32,12 +32,12 @@ section > div:first-child {
   max-width: 68ch;
 }
 
-section {
+main > section {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
   gap: var(--form31-space-5);
 }
 
-section > div:first-child {
+main > section > div:first-child {
   grid-column: 1 / -1;
   max-width: 68ch;
 }
@@ -111,4 +111,16 @@ section > div:first-child {
 .ring {
   outline: var(--form31-focus) solid var(--form31-focus-color, var(--form31-color-carbon));
   outline-offset: var(--form31-focus);
+}
+
+/* Parts that need the width of a page have their two examples one above the
+   other. */
+main > section.wide {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+ul.words {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }

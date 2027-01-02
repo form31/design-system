@@ -1,0 +1,32 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* SPDX-FileCopyrightText: The Form 31 Authors */
+
+/* A field and a checkbox, each with its label. */
+.form31-search label {
+  font-weight: 600;
+}
+
+.form31-field {
+  min-height: var(--form31-control);
+  max-width: 100%;
+  border: var(--form31-rule) solid var(--form31-color-muted);
+  padding: var(--form31-space-2) var(--form31-space-3);
+  background: var(--form31-color-sheet);
+  color: var(--form31-color-ink);
+  font: inherit;
+}
+
+.form31-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--form31-space-3);
+  min-height: var(--form31-control);
+}
+
+.form31-check input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--form31-color-accent);
+}

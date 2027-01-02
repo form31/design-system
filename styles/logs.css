@@ -1,0 +1,84 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* SPDX-FileCopyrightText: The Form 31 Authors */
+
+/* The output of a run. */
+.form31-log {
+  min-width: 0; /* a long line scrolls inside the log and never widens the page */
+  border-block: var(--form31-rule-heavy) solid var(--form31-color-ink);
+  background: var(--form31-color-sheet);
+}
+
+/* The focus ring goes inside, where nothing cuts it off. */
+.form31-log-text {
+  overflow-x: auto;
+  line-height: 1.7;
+  outline-offset: calc(-1 * var(--form31-focus));
+}
+
+.form31-log-batch {
+  min-width: 100%;
+  width: fit-content;
+  padding: var(--form31-space-3) var(--form31-space-4);
+}
+
+.form31-log-batch + .form31-log-batch {
+  border-top: var(--form31-rule) solid var(--form31-color-line);
+}
+
+.form31-log-line {
+  display: flex;
+  gap: var(--form31-space-4);
+}
+
+/* The number is not text, so it is neither copied nor read out. */
+.form31-log-line::before {
+  flex: 0 0 4ch;
+  color: var(--form31-color-muted);
+  content: attr(data-line);
+  content: attr(data-line) / "";
+  text-align: right;
+}
+
+.form31-log-line > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.form31-log-unwrapped .form31-log-line > span {
+  flex: none;
+  white-space: pre;
+}
+
+.form31-log mark {
+  outline: var(--form31-rule-control) solid var(--form31-color-carbon);
+  background: transparent;
+  color: inherit;
+}
+
+.form31-log mark[aria-current="true"] {
+  background: var(--form31-color-carbon);
+  color: var(--form31-color-on-ink);
+}
+
+.form31-log-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--form31-space-2) var(--form31-space-5);
+  border-top: var(--form31-rule) solid var(--form31-color-ink);
+  padding: var(--form31-space-4);
+}
+
+.form31-log-tools,
+.form31-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--form31-space-3) var(--form31-space-4);
+}
+
+.form31-log-tools {
+  justify-content: space-between;
+}

@@ -1,0 +1,30 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* SPDX-FileCopyrightText: The Form 31 Authors */
+
+/* The color of a status. Its word and its mark say the same. */
+.form31-status-running {
+  color: var(--form31-color-carbon);
+}
+
+.form31-status-passed {
+  color: var(--form31-color-passed);
+}
+
+.form31-status-failed {
+  color: var(--form31-color-failed);
+}
+
+.form31-status-queued,
+.form31-status-cancelled {
+  color: var(--form31-color-muted);
+}
+
+/* Words for a screen reader, where the page shows only a mark. */
+.form31-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
