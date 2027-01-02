@@ -144,6 +144,7 @@
   }
 
   .form31-timetable thead th:not(.form31-timetable-what) {
+    font-size: calc(var(--form31-size-small) - 1px);
     letter-spacing: -0.02em;
   }
 
@@ -156,10 +157,11 @@
 /* A mark hangs to the left of its time, so that the times line up. */
 .form31-timetable .form31-mark {
   position: absolute;
+  top: 0.55em;
   right: 100%;
   margin-right: 3px;
-  font-size: 0.65em;
-  line-height: 2.3;
+  width: 0.5em;
+  height: 0.5em;
 }
 
 /* What happened. */

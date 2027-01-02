@@ -189,8 +189,19 @@ test("the times in a timetable do not touch", async ({ page }) => {
           right: Math.max(...parts.map((part) => part.right)),
         };
       });
-      return boxes.slice(1).filter((box, i) => box.top === boxes[i].top && box.left < boxes[i].right + 1);
+      return boxes.slice(1).filter((box, i) => box.top === boxes[i].top && box.left < boxes[i].right + 4);
     }),
   );
   expect(touching).toHaveLength(0);
+});
+
+test("every character comes from this repository's fonts", async ({ page }) => {
+  const session = await page.context().newCDPSession(page);
+  await session.send("DOM.enable");
+  await session.send("CSS.enable");
+  const { root } = await session.send("DOM.getDocument");
+  const { nodeIds } = await session.send("DOM.querySelectorAll", { nodeId: root.nodeId, selector: "body *" });
+  const all = await Promise.all(nodeIds.map((nodeId) => session.send("CSS.getPlatformFontsForNode", { nodeId })));
+  const others = all.flatMap(({ fonts }) => fonts).filter((font) => !font.isCustomFont);
+  expect([...new Set(others.map((font) => font.familyName))]).toEqual([]);
 });
