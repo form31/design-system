@@ -24,6 +24,7 @@ test("every example has a picture", async ({ page }) => {
 for (const name of examples) {
   for (const theme of ["light", "dark"]) {
     test(`${name} in the ${theme} theme looks as approved`, async ({ page }) => {
+      await page.setViewportSize({ width: page.viewportSize().width, height: 2000 }); // room for a whole example, with the parts that stay in view
       await expect(page.locator(`[data-picture="${name}-${theme}"]`)).toHaveScreenshot(`${name}-${theme}.png`, { scale: "device" });
     });
   }

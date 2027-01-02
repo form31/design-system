@@ -23,8 +23,10 @@
   min-height: var(--form31-control);
 }
 
-/* Drawn here, because each browser draws its own, with round corners. */
-.form31-check input {
+/* Drawn here, because each browser draws its own, with round corners. React
+   Aria hides the input, so its checkbox has an element for the box. */
+.form31-check > input,
+.form31-check-box {
   display: grid;
   flex: none;
   place-content: center;
@@ -36,12 +38,14 @@
   appearance: none;
 }
 
-.form31-check input:checked {
+.form31-check > input:checked,
+[data-selected] > .form31-check-box {
   border-color: var(--form31-color-accent);
   background: var(--form31-color-accent);
 }
 
-.form31-check input:checked::before {
+.form31-check > input:checked::before,
+[data-selected] > .form31-check-box::before {
   width: 14px;
   height: 14px;
   background: var(--form31-color-on-ink);
@@ -49,8 +53,19 @@
   content: "";
 }
 
+[data-focus-visible] > .form31-check-box {
+  outline: var(--form31-focus) solid var(--form31-focus-color, var(--form31-color-carbon));
+  outline-offset: var(--form31-focus);
+}
+
+/* The label, the field and what was found are in one row. */
+.form31-search-field {
+  display: contents;
+}
+
 @media (forced-colors: active) {
-  .form31-check input:checked::before {
+  .form31-check > input:checked::before,
+  [data-selected] > .form31-check-box::before {
     background: CanvasText;
     forced-color-adjust: none;
   }

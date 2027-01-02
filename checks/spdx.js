@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 import { extname } from "node:path";
 
 const lines = ["SPDX-License-Identifier: Apache-2.0", "SPDX-FileCopyrightText: The Form 31 Authors"];
-const source = new Set([".css", ".html", ".js", ".jsonc", ".yml"]);
+const source = new Set([".css", ".html", ".js", ".jsonc", ".ts", ".tsx", ".yml"]);
 // Files that cannot hold a comment, documents, and the files under fonts/,
 // which have a license of their own.
 const exempt = /(^|\/)(LICENSE|NOTICE|\.gitignore)$|\.(md|json|png|woff2)$|^fonts\/[\w-]+\.LICENSE\.txt$/;

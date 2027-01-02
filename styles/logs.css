@@ -82,3 +82,18 @@
 .form31-log-tools {
   justify-content: space-between;
 }
+
+/* The search stays in view while it steps through a long log, where the screen
+   is high enough for both. */
+@media (min-height: 600px) {
+  .form31-log-tools {
+    position: sticky;
+    top: var(--form31-space-2);
+    z-index: 1;
+    background: var(--form31-color-page);
+    /* Room for the focus ring, which takes no space on the page. */
+    box-shadow:
+      0 calc(-1 * var(--form31-space-2)) var(--form31-color-page),
+      0 var(--form31-space-2) var(--form31-color-page);
+  }
+}
