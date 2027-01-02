@@ -205,3 +205,15 @@ test("every character comes from this repository's fonts", async ({ page }) => {
   const others = all.flatMap(({ fonts }) => fonts).filter((font) => !font.isCustomFont);
   expect([...new Set(others.map((font) => font.familyName))]).toEqual([]);
 });
+
+test("a checkbox is drawn by these styles and works with the keyboard", async ({ page }) => {
+  const box = page.locator('[data-picture="log-light"] .form31-check input');
+  await expect(box).toHaveCSS("appearance", "none");
+  await expect(box).toBeChecked();
+  const tick = () => box.evaluate((element) => getComputedStyle(element, "::before").content);
+  expect(await tick()).not.toBe("none");
+  await box.focus();
+  await page.keyboard.press("Space");
+  await expect(box).not.toBeChecked();
+  expect(await tick()).toBe("none");
+});

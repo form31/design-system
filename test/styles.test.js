@@ -43,6 +43,7 @@ const pairs = [
   ["on-ink", "ink", 4.5],
   ["on-ink", "carbon", 4.5],
   ["on-ink", "failed", 4.5],
+  ["on-ink", "accent", 4.5],
   ["on-steel", "steel", 4.5],
   ["edge", "page", 3],
   ["edge", "sheet", 3],
