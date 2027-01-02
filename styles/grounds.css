@@ -17,12 +17,16 @@
 }
 
 .form31-sheet {
+  --form31-focus-color: var(--form31-color-carbon);
+
   background: var(--form31-color-sheet);
   color: var(--form31-color-ink);
 }
 
 /* Only what needs the person next. It is the same in both themes. */
 .form31-canary {
+  --form31-focus-color: var(--form31-color-carbon);
+
   background: var(--form31-color-canary);
   color: var(--form31-color-ink);
   color-scheme: light;

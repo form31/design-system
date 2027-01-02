@@ -2,11 +2,11 @@
 /* SPDX-FileCopyrightText: The Form 31 Authors */
 
 /* The layout of the reference site. It uses only the tokens. */
-header {
+body > header {
   padding: var(--form31-space-4) var(--form31-space-5);
 }
 
-header p {
+body > header p {
   font-family: var(--form31-font-title);
   font-size: var(--form31-size-heading);
   font-weight: 900;
@@ -51,7 +51,7 @@ section > div:first-child {
   padding: var(--form31-space-5);
 }
 
-.example ul {
+.example ul[data-fill] {
   display: grid;
   gap: var(--form31-space-2);
   margin: 0;
@@ -59,7 +59,7 @@ section > div:first-child {
   list-style: none;
 }
 
-.example li {
+.example ul[data-fill] li {
   display: grid;
   grid-template-columns: 64px 104px minmax(0, 1fr);
   gap: var(--form31-space-3);
@@ -83,6 +83,14 @@ section > div:first-child {
   gap: var(--form31-space-2);
   justify-items: start;
   padding: var(--form31-space-4);
+}
+
+.ground > .form31-opening {
+  margin-bottom: var(--form31-space-4);
+}
+
+.ground > .form31-card {
+  justify-self: stretch;
 }
 
 .ground.edged {

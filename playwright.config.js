@@ -11,9 +11,9 @@ export default defineConfig({
   // come with the repository's pinned packages.
   snapshotPathTemplate: "pictures/approved/{arg}-{projectName}{ext}",
   forbidOnly: true,
-  // Two computers draw the edges of some letters a little differently: 84
+  // Two computers draw the edges of some letters a little differently: 157
   // pixels at most between a cloud thread and CI on 2027-01-01.
-  expect: { toHaveScreenshot: { maxDiffPixels: 150 } },
+  expect: { toHaveScreenshot: { maxDiffPixels: 250 } },
   use: {
     baseURL: `http://localhost:${port}`,
     // At twice the size and without hinting, text has the same width on both.

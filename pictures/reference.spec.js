@@ -3,7 +3,7 @@
 
 import { expect, test } from "@playwright/test";
 
-const examples = ["color", "grounds", "type", "status", "space"];
+const examples = ["color", "grounds", "type", "status", "space", "bar", "buttons", "cards", "report"];
 
 test.beforeEach(async ({ page }) => {
   const elsewhere = [];
@@ -51,6 +51,35 @@ test("the focus ring is white on steel", async ({ page }) => {
   const ring = page.locator('[data-picture="grounds-light"] .form31-steel a');
   await ring.focus();
   await expect(ring).toHaveCSS("outline-color", "rgb(255, 255, 255)");
+});
+
+test("a yellow card on steel has the carbon focus ring and the ink button", async ({ page }) => {
+  const button = page.locator('[data-picture="bar-dark"] .form31-canary .form31-button-primary');
+  await button.focus();
+  await expect(button).toHaveCSS("outline-color", "rgb(38, 50, 127)");
+  await expect(button).toHaveCSS("background-color", "rgb(21, 25, 26)");
+});
+
+test("the main button on steel is white with ink text in both themes", async ({ page }) => {
+  for (const theme of ["light", "dark"]) {
+    const button = page.locator(`[data-picture="bar-${theme}"] .form31-steel > .form31-button-primary`);
+    await expect(button).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(button).toHaveCSS("color", "rgb(21, 25, 26)");
+  }
+});
+
+test("every button is at least 48 pixels high", async ({ page }) => {
+  const heights = await page.locator(".form31-button").evaluateAll((all) => all.map((one) => one.getBoundingClientRect().height));
+  expect(heights.length).toBeGreaterThan(0);
+  expect(Math.min(...heights)).toBeGreaterThanOrEqual(48);
+});
+
+test("only a card that waits has copies under it", async ({ page }) => {
+  const cards = page.locator('[data-picture="cards-light"] .form31-card');
+  await expect(cards.filter({ hasText: "Approved by" })).toHaveCSS("box-shadow", "none");
+  for (const card of await page.locator('[data-picture="cards-light"] .form31-card-waiting').all()) {
+    await expect(card).not.toHaveCSS("box-shadow", "none");
+  }
 });
 
 test("nothing is wider than the screen", async ({ page }) => {

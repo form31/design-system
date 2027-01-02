@@ -1,0 +1,43 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* SPDX-FileCopyrightText: The Form 31 Authors */
+
+/* The top bar. Use it with .form31-steel. */
+.form31-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--form31-space-5);
+  padding: var(--form31-space-2) var(--form31-space-5);
+}
+
+.form31-bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--form31-control);
+  text-decoration: none;
+}
+
+.form31-bar-name {
+  margin-right: auto;
+  font-family: var(--form31-font-title);
+  font-size: var(--form31-size-heading);
+  font-weight: 900;
+}
+
+.form31-bar-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--form31-space-5);
+}
+
+.form31-bar-links a {
+  border-block: var(--form31-rule-heavy) solid transparent;
+}
+
+.form31-bar-links a:hover {
+  border-bottom-color: currentcolor;
+}
+
+.form31-bar-links a[aria-current="page"] {
+  border-bottom-color: var(--form31-color-canary);
+}
