@@ -1,8 +1,9 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /* SPDX-FileCopyrightText: The Form 31 Authors */
 
-/* A field and a checkbox, each with its label. */
-.form31-search label {
+/* Fields, checkboxes and radios, each with its label. */
+.form31-search label,
+.form31-label {
   font-weight: 600;
 }
 
@@ -14,6 +15,96 @@
   background: var(--form31-color-sheet);
   color: var(--form31-color-ink);
   font: inherit;
+}
+
+textarea.form31-field {
+  display: block;
+  width: 100%;
+  resize: vertical;
+}
+
+/* The thicker edge takes its pixel from the padding, so nothing moves. */
+.form31-field[aria-invalid="true"] {
+  border: var(--form31-rule-control) solid var(--form31-color-failed);
+  padding: calc(var(--form31-space-2) - 1px) calc(var(--form31-space-3) - 1px);
+}
+
+.form31-field:read-only {
+  border-color: transparent;
+  padding-inline: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.form31-form-field,
+.form31-group {
+  display: grid;
+  gap: var(--form31-space-2);
+  justify-items: start;
+  min-width: 0;
+}
+
+.form31-help,
+.form31-error {
+  font-size: var(--form31-size-small);
+}
+
+.form31-error {
+  display: flex;
+  gap: var(--form31-space-2);
+  color: var(--form31-color-failed);
+  font-weight: 600;
+}
+
+.form31-error > .form31-sign {
+  flex: none;
+  margin-top: 0.4em;
+}
+
+/* One answer out of a few. */
+.form31-group {
+  gap: var(--form31-space-5);
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+/* Closer to its choices than they are to each other. A legend is outside the
+   grid of its fieldset, so the gap does not reach it. */
+.form31-group > .form31-label {
+  margin-bottom: calc(var(--form31-space-3) - var(--form31-space-5));
+  padding: 0;
+}
+
+.form31-group > legend.form31-label {
+  margin-bottom: var(--form31-space-3);
+}
+
+.form31-choice {
+  position: relative;
+  display: grid;
+}
+
+.form31-choice > label {
+  display: flex;
+  gap: var(--form31-space-3);
+  font-weight: 700;
+}
+
+/* The words under the label belong to it, so they pick the answer too. */
+.form31-choice > label::after {
+  position: absolute;
+  inset: -12px 0;
+  content: "";
+}
+
+.form31-choice > p {
+  margin-left: calc(22px + var(--form31-space-3));
+}
+
+.form31-choice:has(:disabled),
+.form31-check:has(:disabled) {
+  color: var(--form31-color-muted);
 }
 
 .form31-check {
@@ -53,6 +144,54 @@
   content: "";
 }
 
+/* A radio, drawn for the same reasons. It is the one round part. */
+.form31-choice > label > input,
+.form31-radio-mark {
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  border: var(--form31-rule) solid var(--form31-color-muted);
+  border-radius: 50%;
+  background: var(--form31-color-sheet);
+  appearance: none;
+}
+
+.form31-choice > label > input:checked,
+[data-selected] > .form31-radio-mark {
+  border: var(--form31-rule-control) solid var(--form31-color-accent);
+}
+
+.form31-choice > label > input:checked::before,
+[data-selected] > .form31-radio-mark::before {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--form31-color-accent);
+  content: "";
+}
+
+.form31-group[aria-invalid="true"] > .form31-choice > label > input,
+[data-invalid] > .form31-radio-mark {
+  border: var(--form31-rule-control) solid var(--form31-color-failed);
+}
+
+.form31-choice > label > input:disabled,
+.form31-check > input:disabled,
+[data-disabled] > :is(.form31-radio-mark, .form31-check-box) {
+  border-color: var(--form31-color-line);
+  background: transparent;
+}
+
+/* On steel, the colors of the dark theme are the ones that can be seen. */
+.form31-steel :is(.form31-form-field, .form31-group, .form31-check, .form31-choice, .form31-field):not(.form31-sheet *, .form31-canary *) {
+  color-scheme: dark;
+  color: var(--form31-color-ink);
+}
+
+[data-focus-visible] > .form31-radio-mark,
 [data-focus-visible] > .form31-check-box {
   outline: var(--form31-focus) solid var(--form31-focus-color, var(--form31-color-carbon));
   outline-offset: var(--form31-focus);
@@ -65,7 +204,9 @@
 
 @media (forced-colors: active) {
   .form31-check > input:checked::before,
-  [data-selected] > .form31-check-box::before {
+  [data-selected] > .form31-check-box::before,
+  .form31-choice > label > input:checked::before,
+  [data-selected] > .form31-radio-mark::before {
     background: CanvasText;
     forced-color-adjust: none;
   }

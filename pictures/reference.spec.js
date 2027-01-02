@@ -2,8 +2,9 @@
 // SPDX-FileCopyrightText: The Form 31 Authors
 
 import { expect, test } from "@playwright/test";
+import { alone } from "./alone.js";
 
-const examples = ["color", "grounds", "type", "status", "space", "bar", "buttons", "cards", "report", "timetable", "timeline", "table", "log"];
+const examples = ["color", "grounds", "type", "status", "space", "bar", "buttons", "cards", "fields", "choices", "question", "acted", "report", "timetable", "timeline", "table", "log"];
 
 test.beforeEach(async ({ page }) => {
   const elsewhere = [];
@@ -24,8 +25,9 @@ test("every example has a picture", async ({ page }) => {
 for (const name of examples) {
   for (const theme of ["light", "dark"]) {
     test(`${name} in the ${theme} theme looks as approved`, async ({ page }) => {
-      await page.setViewportSize({ width: page.viewportSize().width, height: 2000 }); // room for a whole example, with the parts that stay in view
-      await expect(page.locator(`[data-picture="${name}-${theme}"]`)).toHaveScreenshot(`${name}-${theme}.png`, { scale: "device" });
+      const place = page.locator(`[data-picture="${name}-${theme}"]`);
+      await alone(place);
+      await expect(place).toHaveScreenshot(`${name}-${theme}.png`, { scale: "device" });
     });
   }
 }
@@ -217,4 +219,109 @@ test("a checkbox is drawn by these styles and works with the keyboard", async ({
   await page.keyboard.press("Space");
   await expect(box).not.toBeChecked();
   expect(await tick()).toBe("none");
+});
+
+// Each control on each ground, as a person who uses the keyboard meets it.
+const controls = {
+  "a primary button": '<button class="form31-button form31-button-primary">Approve</button>',
+  "a plain button": '<button class="form31-button">Approve</button>',
+  "a quiet button": '<button class="form31-button form31-button-quiet">Approve</button>',
+  "a destructive button": '<button class="form31-button form31-button-destructive">Cancel</button>',
+  "a confirm button": '<button class="form31-button form31-button-confirm">Cancel</button>',
+  "a field": '<input class="form31-field" aria-label="Name">',
+  "a field with an error": '<input class="form31-field" aria-label="Name" aria-invalid="true">',
+  "a large field": '<textarea class="form31-field" aria-label="Name"></textarea>',
+  "a checkbox": '<label class="form31-check"><input type="checkbox"> Show</label>',
+  "a picked checkbox": '<label class="form31-check"><input type="checkbox" checked> Show</label>',
+  "a radio": '<div class="form31-choice"><label><input type="radio"> Per line</label></div>',
+  "a picked radio": '<div class="form31-choice"><label><input type="radio" checked> Per line</label></div>',
+};
+
+const contrast = (a, b) => {
+  const [light, dark] = [a, b].map((color) => {
+    const [r, g, blue] = color.match(/[\d.]+/g).slice(0, 3).map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * blue;
+  }).sort((x, y) => y - x);
+  return (light + 0.05) / (dark + 0.05);
+};
+
+for (const theme of ["light", "dark"]) {
+  for (const ground of ["page", "sheet", "canary", "steel"]) {
+    test(`every control and its focus ring can be seen on ${ground} in the ${theme} theme`, async ({ page }) => {
+      await page.evaluate(([theme, ground, controls]) => {
+        document.body.innerHTML = `<div data-theme="${theme}"><div id="ground" class="form31-${ground}">${controls.join("")}</div></div>`;
+      }, [theme, ground, Object.values(controls)]);
+      const under = await page.evaluate(() => {
+        let at = document.getElementById("ground");
+        while (getComputedStyle(at).backgroundColor === "rgba(0, 0, 0, 0)") at = at.parentElement;
+        return getComputedStyle(at).backgroundColor;
+      });
+      const all = page.locator("#ground").locator("button, input, textarea");
+      await page.keyboard.press("Tab");
+      for (const [i, name] of Object.keys(controls).entries()) {
+        const control = all.nth(i);
+        await expect(control, name).toBeFocused();
+        const look = await control.evaluate((one) => {
+          const { outlineStyle, outlineWidth, outlineColor, borderTopColor, backgroundColor, color } = getComputedStyle(one);
+          const words = getComputedStyle(one.closest("label") ?? one).color;
+          return { ring: `${outlineStyle} ${outlineWidth}`, outlineColor, borderTopColor, backgroundColor, color, words, control: one.matches("button") };
+        });
+        expect(look.ring, name).toBe("solid 3px");
+        expect(contrast(look.outlineColor, under), `the ring of ${name}`).toBeGreaterThanOrEqual(3);
+        const clear = look.backgroundColor === "rgba(0, 0, 0, 0)";
+        expect(contrast(look.words, clear || !look.control ? (name.includes("field") ? look.backgroundColor : under) : look.backgroundColor), `the words of ${name}`).toBeGreaterThanOrEqual(4.5);
+        // A control is seen by its edge or, as on a filled button, by its fill.
+        if (name !== "a quiet button") {
+          const seen = Math.max(contrast(look.borderTopColor, under), clear ? 0 : contrast(look.backgroundColor, under));
+          expect(seen, `the shape of ${name}`).toBeGreaterThanOrEqual(3);
+        }
+        await page.keyboard.press("Tab");
+      }
+    });
+  }
+}
+
+test("a busy button is as wide as it was", async ({ page }) => {
+  const width = async (button) => (await button.boundingBox()).width;
+  const buttons = page.locator('[data-picture="buttons-light"] .form31-button');
+  const busy = buttons.filter({ hasText: "Cancelling" });
+  const before = buttons.filter({ hasText: "Cancel this change" }).first();
+  expect(Math.abs((await width(busy)) - (await width(before)))).toBeLessThan(0.5);
+  await expect(busy).toHaveAccessibleName("Cancelling");
+});
+
+test("the mark of a busy button pulses, unless the person wants less motion", async ({ page }) => {
+  const mark = page.locator('[data-picture="buttons-light"] .form31-button-busy .form31-sign').first();
+  await expect(mark).not.toHaveCSS("animation-name", "none");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(mark).toHaveCSS("animation-name", "none");
+});
+
+test("a choice is picked by its words, by what follows from it and by the keyboard", async ({ page }) => {
+  const place = page.locator('[data-picture="question-light"]');
+  const radio = (name) => place.getByRole("radio", { name, exact: true });
+  await expect(place.getByRole("radio", { checked: true })).toHaveCount(0);
+  await expect(radio("Per line")).toHaveAccessibleDescription("The example in the spec is corrected to $0.69.");
+  // The words are under the label's area, which takes the press.
+  await place.getByText("The example in the spec is corrected to").click({ force: true });
+  await expect(radio("Per line")).toBeChecked();
+  await page.keyboard.press("ArrowDown");
+  await expect(radio("Per invoice")).toBeChecked();
+});
+
+test("a field's help and its error are read out with it", async ({ page }) => {
+  const place = page.locator('[data-picture="fields-dark"]');
+  await expect(place.getByLabel("Name of the change")).toHaveAccessibleDescription("It is shown in every list.");
+  await expect(place.getByLabel("Most it may spend")).toHaveAccessibleDescription("Enter an amount in dollars, such as 25.00.");
+  await expect(place.getByLabel("Most it may spend")).toHaveCSS("border-top-width", "2px");
+});
+
+test("the reason for a question comes before its card, also on a phone", async ({ page }) => {
+  const place = page.locator('[data-picture="question-light"]');
+  const reason = await place.locator(".form31-reason").boundingBox();
+  const card = await place.locator(".form31-card").boundingBox();
+  if (page.viewportSize().width < 900) expect(reason.y + reason.height).toBeLessThanOrEqual(card.y);
+  else expect(reason.x + reason.width).toBeLessThanOrEqual(card.x);
+  const cancel = await place.locator(".form31-cancel").boundingBox();
+  expect(cancel.y).toBeGreaterThan(card.y + card.height);
 });

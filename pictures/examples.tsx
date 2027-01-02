@@ -3,7 +3,7 @@
 
 import { createRoot } from "react-dom/client";
 import { useState, type ReactNode } from "react";
-import { Button, Log, Status, Table, Timeline, Timetable, TopBar, type LogBatch, type TableSort } from "../components/index";
+import { Button, CancelChange, Card, Checkbox, Choices, Log, Question, Status, Table, TextField, Timeline, Timetable, TopBar, type Answer, type LogBatch, type TableSort } from "../components/index";
 
 // The examples of the reference site, made with the React components. Each has
 // to look like the approved picture of the plain HTML.
@@ -141,12 +141,49 @@ const examples: Record<string, () => ReactNode> = {
     </>
   ),
   buttons: () => (
-    <div className="form31-actions">
-      <Button kind="primary">Approve and merge</Button>
-      <Button>Send back</Button>
-      <Button kind="quiet">Read the diff</Button>
-    </div>
+    <>
+      <div className="form31-actions">
+        <Button kind="primary">Approve and merge</Button>
+        <Button>Send back</Button>
+        <Button kind="quiet">Read the diff</Button>
+      </div>
+      <div className="form31-actions">
+        <Button kind="destructive">Cancel this change</Button>
+        <Button kind="confirm">Cancel this change</Button>
+      </div>
+      <div className="form31-actions">
+        <Button kind="primary" isBusy busyLabel="Resuming">Answer and resume</Button>
+        <Button kind="confirm" isBusy busyLabel="Cancelling">Cancel this change</Button>
+      </div>
+      <div className="form31-actions">
+        <Button kind="primary" isDisabled>Approve and merge</Button>
+        <Button isDisabled>Next</Button>
+        <Button kind="quiet" isDisabled>Read the diff</Button>
+      </div>
+    </>
   ),
+  cards: () => (
+    <>
+      <Card is="next" note="Approval" title="Retry failed invoice exports" actions={<Button kind="primary">Review and approve</Button>}>
+        <p>The checks passed. The reviewer left one note for you to read.</p>
+      </Card>
+      <Card is="waiting" note="Question" title="Round tax per line or per invoice?" actions={<><Button>Per line</Button><Button>Per invoice</Button></>} />
+      <Card is="done" title="Show tax on draft invoices"><p>Approved by J. Alvarez at 10:58 am.</p></Card>
+    </>
+  ),
+  fields: () => (
+    <>
+      <TextField label="Name of the change" size={30} value="Round tax per line" help="It is shown in every list." />
+      <TextField label="Most it may spend" size={8} value="ten" help="In dollars." error="Enter an amount in dollars, such as 25.00." />
+      <TextField label="Track" size={20} value="feature" isReadOnly />
+      <TextField label="What should change" rows={3} value="" help="The agent reads this before it starts again." />
+    </>
+  ),
+  choices: () => <Picks />,
+  question: () => <QuestionPage />,
+  asking: () => <Asking />,
+  cancelling: () => <Cancelling />,
+  acted: () => <Acted />,
   growing: () => <Growing />,
   finished: () => <Log batches={failing} />,
   "every-event": () => (
@@ -156,6 +193,108 @@ const examples: Record<string, () => ReactNode> = {
     />
   ),
 };
+
+function Picks() {
+  const [round, setRound] = useState<string | null>("Per line");
+  const [tell, setTell] = useState(true);
+  const [every, setEvery] = useState(false);
+  return (
+    <>
+      <Choices
+        label="How should it round?"
+        value={round}
+        onChange={setRound}
+        choices={[
+          { name: "Per line", then: "The example in the spec is corrected." },
+          { name: "Per invoice", then: "The sentence in the spec is changed." },
+          { name: "Not at all", then: "Only for a country without cents.", isDisabled: true },
+        ]}
+      />
+      <Choices label="Which branch?" value={null} onChange={() => {}} choices={[{ name: "main" }, { name: "release" }]} error="Pick a branch." />
+      <div><Checkbox isSelected={tell} onChange={setTell}>Tell me when it is done</Checkbox></div>
+      <div><Checkbox isSelected={every} onChange={setEvery}>Show every event</Checkbox></div>
+      <div><Checkbox isSelected={false} onChange={() => {}} isDisabled>Use the relay</Checkbox></div>
+    </>
+  );
+}
+
+const asked = {
+  question: "Should tax be rounded per line or per invoice?",
+  choices: [
+    { name: "Per line", then: "The example in the spec is corrected to $0.69." },
+    { name: "Per invoice", then: "The sentence in the spec is changed, and the plan is checked again." },
+  ],
+};
+
+function QuestionPage() {
+  return (
+    <>
+      <div className="form31-beside">
+        <div className="form31-reason">
+          <section>
+            <h3>Why it asks</h3>
+            <p>The spec and its example give different totals, so either answer breaks one of them.</p>
+            <dl className="form31-sources">
+              <div><dt>The spec says</dt><dd>“Tax is rounded on each line of the invoice.”</dd></div>
+              <div><dt>Its example shows</dt><dd>Three lines of $3.35 at 7% with $0.70 of tax. Rounded on each line, the tax is $0.69.</dd></div>
+            </dl>
+            <a href="#spec">Read the whole spec</a>
+          </section>
+          <section>
+            <h3>Where the work stands</h3>
+            <dl className="form31-facts">
+              <div><dt>Done</dt><dd>The plan is agreed</dd></div>
+              <div><dt>Stopped at</dt><dd>Code, before any file changed</dd></div>
+              <div><dt>Spent</dt><dd>$1.90 of $25.00</dd></div>
+            </dl>
+            <a href="#timeline">See what happened</a>
+          </section>
+        </div>
+        <Question {...asked} onAnswer={() => {}} />
+      </div>
+      <CancelChange name="Round tax per line" onCancel={() => {}} />
+    </>
+  );
+}
+
+// A question that a test answers, and can refuse.
+function Asking() {
+  const [busy, setBusy] = useState(false);
+  const [answers] = useState<Answer[]>([]);
+  Object.assign(window, { answers, refuse: () => setBusy(false) });
+  return (
+    <Question
+      {...asked}
+      isBusy={busy}
+      onAnswer={(answer) => {
+        answers.push(answer);
+        setBusy(true);
+      }}
+    />
+  );
+}
+
+function Cancelling() {
+  const [times, setTimes] = useState(0);
+  Object.assign(window, { cancelled: times });
+  return <CancelChange name="Round tax per line" isBusy={times > 0} onCancel={() => setTimes(times + 1)} />;
+}
+
+// What the page shows after the person has answered or cancelled. The test
+// answers and presses the buttons first.
+function Acted() {
+  const [busy, setBusy] = useState(false);
+  return (
+    <>
+      <Question {...asked} isBusy={busy} onAnswer={() => setBusy(true)} />
+      <CancelChange name="Round tax per line" onCancel={() => {}} />
+      <Card is="done" title="You cancelled this change">
+        <p>At 11:20 am. Nothing was merged, and it spent $1.90.</p>
+        <a href="#timeline">See what happened</a>
+      </Card>
+    </>
+  );
+}
 
 const failing: LogBatch[] = [
   {

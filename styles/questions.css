@@ -1,0 +1,96 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* SPDX-FileCopyrightText: The Form 31 Authors */
+
+/* The reason and the card that asks, side by side where there is room. The
+   reason is first, so that the person reads it before they answer. */
+.form31-beside {
+  display: grid;
+  gap: var(--form31-space-7);
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .form31-beside {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    gap: var(--form31-space-8);
+  }
+}
+
+.form31-reason {
+  display: grid;
+  gap: var(--form31-space-7);
+}
+
+.form31-reason > section,
+.form31-cancel {
+  display: grid;
+  gap: var(--form31-space-3);
+  justify-items: start;
+}
+
+.form31-beside ~ .form31-cancel,
+.form31-beside ~ .form31-confirm {
+  margin-top: var(--form31-space-6);
+}
+
+/* A question has more in it than other cards. */
+.form31-card > .form31-group,
+.form31-card > .form31-form-field {
+  margin-top: var(--form31-space-3);
+}
+
+.form31-card > .form31-form-field {
+  justify-items: stretch;
+}
+
+/* What each source says. */
+.form31-sources {
+  width: 100%;
+  margin: 0;
+  border-block: var(--form31-rule-heavy) solid var(--form31-color-ink);
+}
+
+.form31-sources > div {
+  padding: var(--form31-space-4);
+}
+
+.form31-sources > div:nth-child(odd) {
+  background: var(--form31-color-sheet);
+}
+
+.form31-sources dt {
+  font-weight: 700;
+}
+
+.form31-sources dd,
+.form31-facts dd {
+  margin: 0;
+}
+
+/* A short list of facts: the name of each, then its value. */
+.form31-facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--form31-space-2) var(--form31-space-6);
+  margin: 0;
+}
+
+.form31-facts > div {
+  display: contents;
+}
+
+.form31-facts dt {
+  color: var(--form31-color-muted);
+}
+
+/* Asks once more, in the place of the button that was pressed. */
+.form31-confirm {
+  display: grid;
+  gap: var(--form31-space-2);
+  border: var(--form31-rule-control) solid var(--form31-color-failed);
+  padding: var(--form31-space-5);
+}
+
+.form31-confirm > .form31-actions {
+  margin-top: var(--form31-space-4);
+}

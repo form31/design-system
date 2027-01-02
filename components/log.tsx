@@ -2,8 +2,9 @@
 // SPDX-FileCopyrightText: The Form 31 Authors
 
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { Checkbox, Input, Label, SearchField } from "react-aria-components";
+import { Input, Label, SearchField } from "react-aria-components";
 import { Button } from "./button";
+import { Checkbox } from "./fields";
 import { Status } from "./status";
 
 /** What arrived from the runner at one time, with its values already masked. */
@@ -78,9 +79,7 @@ export function Log({ batches, live = false }: LogProps) {
           <Button isDisabled={matches.length === 0} onPress={() => step(-1)}>Previous</Button>
           <Button isDisabled={matches.length === 0} onPress={() => step(1)}>Next</Button>
         </div>
-        <Checkbox className="form31-check" isSelected={wrap} onChange={setWrap}>
-          <span className="form31-check-box" aria-hidden="true" /> Wrap long lines
-        </Checkbox>
+        <Checkbox isSelected={wrap} onChange={setWrap}>Wrap long lines</Checkbox>
       </div>
       <section className="form31-log" aria-label="Log">
         <div ref={text} className={`form31-log-text form31-output${wrap ? "" : " form31-log-unwrapped"}`} tabIndex={0}>
