@@ -17,8 +17,9 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${port}`,
     // At twice the size and without hinting, text has the same width on both.
+    // Without LCD text, neither colors the edges of letters.
     deviceScaleFactor: 2,
-    launchOptions: { args: ["--font-render-hinting=none"] },
+    launchOptions: { args: ["--font-render-hinting=none", "--disable-lcd-text"] },
   },
   webServer: {
     command: "npm start",
