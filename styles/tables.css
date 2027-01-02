@@ -1,0 +1,266 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* SPDX-FileCopyrightText: The Form 31 Authors */
+
+/* Lists of work, what happened to a change, and other tables. The first two
+   are laid out as grids, so their tables name every role: a browser may drop
+   the roles of a table that is not laid out as one. */
+.form31-timetable,
+.form31-timeline {
+  container-type: inline-size;
+}
+
+.form31-timetable table,
+.form31-timeline table,
+.form31-table table {
+  width: 100%;
+  border-block: var(--form31-rule-heavy) solid var(--form31-color-ink);
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.form31-timetable table,
+.form31-timeline table {
+  display: block;
+  padding-bottom: var(--form31-space-3);
+}
+
+.form31-timetable :is(thead, tbody),
+.form31-timeline :is(thead, tbody) {
+  display: block;
+}
+
+.form31-timetable :is(th, td),
+.form31-timeline :is(th, td) {
+  position: relative;
+  min-width: 0;
+  padding: 0;
+  font-weight: 400;
+}
+
+.form31-timetable tr,
+.form31-timeline tr {
+  display: grid;
+  gap: var(--form31-space-2);
+  align-items: baseline;
+  padding: var(--form31-space-3) var(--form31-space-4);
+}
+
+.form31-timetable thead,
+.form31-timeline thead {
+  border-bottom: var(--form31-rule) solid var(--form31-color-ink);
+  font-size: var(--form31-size-small);
+}
+
+.form31-timetable thead th:not(.form31-timetable-what),
+.form31-timeline thead th {
+  font-weight: 700;
+}
+
+/* Every other row, counted from the first row after the group's name. */
+.form31-timetable tbody tr:nth-child(even),
+.form31-timeline tbody tr:nth-child(even),
+.form31-table tbody tr:nth-child(odd) {
+  background: var(--form31-color-sheet);
+}
+
+.form31-timetable .form31-group,
+.form31-timeline .form31-group {
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: var(--form31-space-5) var(--form31-space-2);
+}
+
+.form31-group th {
+  font-family: var(--form31-font-title);
+  font-size: var(--form31-size-lead);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.form31-note {
+  color: var(--form31-color-muted);
+  font-family: var(--form31-font-text);
+  font-size: var(--form31-size-small);
+  font-weight: 400;
+}
+
+.form31-group .form31-note {
+  margin-left: var(--form31-space-2);
+}
+
+/* Work. The names of the steps stay in view while the list scrolls. */
+.form31-timetable thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--form31-color-page);
+}
+
+.form31-timetable tr {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.form31-timetable tr:not(.form31-group) > th:first-child {
+  grid-column: 1 / -1;
+}
+
+.form31-timetable tbody th a {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.form31-timetable tbody th a:hover {
+  text-decoration: underline;
+}
+
+.form31-timetable th .form31-note {
+  display: block;
+}
+
+.form31-at-running {
+  color: var(--form31-color-carbon);
+}
+
+.form31-at-failed {
+  color: var(--form31-color-failed);
+}
+
+.form31-at-cancelled {
+  color: var(--form31-color-muted);
+}
+
+.form31-timetable td:is(.form31-at-running, .form31-at-failed) {
+  font-weight: 700;
+}
+
+/* On a narrow screen five times share one line, each with room for a mark. */
+@container (max-width: 639.98px) {
+  .form31-timetable tr {
+    column-gap: 0;
+    padding-inline: var(--form31-space-3);
+  }
+
+  .form31-timetable :is(td, thead th:not(.form31-timetable-what)) {
+    font-size: var(--form31-size-small);
+  }
+
+  .form31-timetable thead th:not(.form31-timetable-what) {
+    font-size: calc(var(--form31-size-small) - 1px);
+    letter-spacing: -0.02em;
+  }
+
+  .form31-timeline tr {
+    column-gap: var(--form31-space-2);
+    padding-inline: var(--form31-space-3);
+  }
+}
+
+/* A mark hangs to the left of its time, so that the times line up. */
+.form31-timetable .form31-mark {
+  position: absolute;
+  top: 0.55em;
+  right: 100%;
+  margin-right: 3px;
+  width: 0.5em;
+  height: 0.5em;
+}
+
+/* What happened. */
+.form31-timeline tr {
+  grid-template-columns: 52px minmax(0, 1fr) 64px;
+  column-gap: var(--form31-space-3);
+}
+
+.form31-timeline tr:not(.form31-group) > :nth-child(3) {
+  grid-area: 2 / 2;
+}
+
+.form31-timeline tr:not(.form31-group) > :nth-child(4) {
+  grid-area: 1 / 3;
+  text-align: right;
+}
+
+.form31-timeline td .form31-note,
+.form31-timeline td a {
+  display: table;
+}
+
+.form31-timeline td a {
+  padding-block: var(--form31-space-1);
+}
+
+.form31-by-person > td:first-child,
+.form31-by-person .form31-event,
+.form31-timeline :is(.form31-at-running, .form31-at-failed) :is(td:first-child, .form31-event) {
+  font-weight: 700;
+}
+
+.form31-timeline :is(.form31-at-running, .form31-at-failed) {
+  color: inherit;
+}
+
+.form31-timeline .form31-at-running :is(td:first-child, .form31-event) {
+  color: var(--form31-color-carbon);
+}
+
+.form31-timeline .form31-at-failed :is(td:first-child, .form31-event) {
+  color: var(--form31-color-failed);
+}
+
+@container (min-width: 640px) {
+  .form31-timetable tr {
+    grid-template-columns: minmax(0, 5fr) repeat(5, minmax(0, 1fr));
+  }
+
+  .form31-timetable tr:not(.form31-group) > th:first-child {
+    grid-column: auto;
+  }
+
+  .form31-timeline tr {
+    grid-template-columns: 60px minmax(0, 1fr) 150px 64px;
+    column-gap: var(--form31-space-4);
+  }
+
+  .form31-timeline tr:not(.form31-group) > :nth-child(3) {
+    grid-area: 1 / 3;
+  }
+
+  .form31-timeline tr:not(.form31-group) > :nth-child(4) {
+    grid-area: 1 / 4;
+  }
+}
+
+/* Other tables. */
+.form31-table {
+  overflow-x: auto;
+}
+
+.form31-table :is(th, td) {
+  padding: var(--form31-space-3) var(--form31-space-4);
+  font-weight: 400;
+  vertical-align: baseline;
+}
+
+.form31-table thead th {
+  border-bottom: var(--form31-rule) solid var(--form31-color-ink);
+  font-size: var(--form31-size-small);
+  font-weight: 700;
+}
+
+.form31-table .form31-number {
+  text-align: right;
+}
+
+.form31-table th button {
+  min-height: var(--form31-control);
+  margin-block: calc(-1 * var(--form31-space-3));
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.form31-table th button:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,79 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* SPDX-FileCopyrightText: The Form 31 Authors */
+
+/* The color of a status. Its word and its mark say the same. */
+.form31-status-running {
+  color: var(--form31-color-carbon);
+}
+
+.form31-status-passed {
+  color: var(--form31-color-passed);
+}
+
+.form31-status-failed {
+  color: var(--form31-color-failed);
+}
+
+.form31-status-queued,
+.form31-status-cancelled {
+  color: var(--form31-color-muted);
+}
+
+/* The mark of a status, and the arrow of a sorted column. They are drawn here
+   because the fonts do not have them, and each computer would show its own. */
+.form31-sign {
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  background: currentColor;
+}
+
+.form31-sign-needs {
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.form31-sign-running {
+  clip-path: circle(42%);
+}
+
+.form31-sign-queued {
+  background: radial-gradient(closest-side, transparent 62%, currentColor 66% 84%, transparent 88%);
+}
+
+.form31-sign-passed {
+  clip-path: polygon(0 56%, 14% 42%, 36% 64%, 86% 8%, 100% 21%, 37% 92%);
+}
+
+.form31-sign-failed {
+  clip-path: polygon(8% 20%, 20% 8%, 50% 38%, 80% 8%, 92% 20%, 62% 50%, 92% 80%, 80% 92%, 50% 62%, 20% 92%, 8% 80%, 38% 50%);
+}
+
+.form31-sign-cancelled {
+  clip-path: inset(10%);
+}
+
+.form31-sign-down,
+.form31-sign-up {
+  clip-path: polygon(42% 0, 58% 0, 58% 68%, 84% 44%, 94% 56%, 50% 100%, 6% 56%, 16% 44%, 42% 68%);
+}
+
+.form31-sign-up {
+  rotate: 180deg;
+}
+
+@media (forced-colors: active) {
+  .form31-sign:not(.form31-sign-queued) {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
+/* Words for a screen reader, where the page shows only a mark. */
+.form31-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

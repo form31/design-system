@@ -1,0 +1,57 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* SPDX-FileCopyrightText: The Form 31 Authors */
+
+/* A field and a checkbox, each with its label. */
+.form31-search label {
+  font-weight: 600;
+}
+
+.form31-field {
+  min-height: var(--form31-control);
+  max-width: 100%;
+  border: var(--form31-rule) solid var(--form31-color-muted);
+  padding: var(--form31-space-2) var(--form31-space-3);
+  background: var(--form31-color-sheet);
+  color: var(--form31-color-ink);
+  font: inherit;
+}
+
+.form31-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--form31-space-3);
+  min-height: var(--form31-control);
+}
+
+/* Drawn here, because each browser draws its own, with round corners. */
+.form31-check input {
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: var(--form31-rule-control) solid var(--form31-color-ink);
+  background: var(--form31-color-sheet);
+  appearance: none;
+}
+
+.form31-check input:checked {
+  border-color: var(--form31-color-accent);
+  background: var(--form31-color-accent);
+}
+
+.form31-check input:checked::before {
+  width: 14px;
+  height: 14px;
+  background: var(--form31-color-on-ink);
+  clip-path: polygon(0 56%, 14% 42%, 36% 64%, 86% 8%, 100% 21%, 37% 92%);
+  content: "";
+}
+
+@media (forced-colors: active) {
+  .form31-check input:checked::before {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}
