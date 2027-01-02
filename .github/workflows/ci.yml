@@ -20,6 +20,7 @@ jobs:
           persist-credentials: false
       - run: npm ci --ignore-scripts
       - run: npm test
+      - run: npm run types
       - run: npm run spdx
       - run: npx wrangler deploy --dry-run
 
