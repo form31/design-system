@@ -60,6 +60,17 @@ const fill = {
   },
 };
 
+// Each theme has its own ids and groups of radios, so that a label leads to the
+// field beside it.
+function separate(shown, theme) {
+  for (const part of shown.querySelectorAll("*")) {
+    for (const name of ["id", "for", "name", "aria-labelledby", "aria-describedby"]) {
+      const value = part.getAttribute(name);
+      if (value) part.setAttribute(name, `${value}-${theme}`);
+    }
+  }
+}
+
 for (const template of document.querySelectorAll("template[data-example]")) {
   for (const theme of ["light", "dark"]) {
     const shown = document.createElement("div");
@@ -67,6 +78,7 @@ for (const template of document.querySelectorAll("template[data-example]")) {
     shown.dataset.theme = theme;
     shown.dataset.picture = `${template.dataset.example}-${theme}`;
     shown.append(template.content.cloneNode(true));
+    separate(shown, theme);
     for (const list of shown.querySelectorAll("[data-fill]")) fill[list.dataset.fill](list);
     template.before(shown);
   }

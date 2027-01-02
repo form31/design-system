@@ -51,3 +51,73 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+/* An action that cannot be undone. It is filled only where it asks once more. */
+.form31-button-destructive {
+  color: var(--form31-color-failed);
+}
+
+.form31-button-confirm {
+  border-color: var(--form31-color-failed);
+  background: var(--form31-color-failed);
+  color: var(--form31-color-on-ink);
+}
+
+/* On steel, the failed color of the dark theme is the one that can be seen. */
+.form31-steel .form31-button:is(.form31-button-destructive, .form31-button-confirm):not(.form31-sheet *, .form31-canary *) {
+  color-scheme: dark;
+}
+
+/* What the button says, and what it says while it is busy, in the same place,
+   so that its width stays the same. */
+.form31-button:has(> .form31-button-busy) {
+  display: inline-grid;
+}
+
+.form31-button-label,
+.form31-button-busy {
+  grid-area: 1 / 1;
+}
+
+.form31-button-busy,
+.form31-button[data-pending] > .form31-button-label {
+  visibility: hidden;
+}
+
+.form31-button[data-pending] > .form31-button-busy {
+  visibility: visible;
+}
+
+.form31-button[data-pending] {
+  cursor: progress;
+  text-decoration: none;
+}
+
+.form31-button[data-pending] .form31-sign {
+  animation: form31-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes form31-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form31-button[data-pending] .form31-sign {
+    animation: none;
+  }
+}
+
+/* Not to be used yet. */
+.form31-button:disabled {
+  border-color: var(--form31-color-line);
+  background: transparent;
+  color: var(--form31-color-muted);
+  text-decoration: none;
+  cursor: default;
+}
+
+.form31-button-quiet:disabled {
+  border-color: transparent;
+}

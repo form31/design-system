@@ -90,10 +90,13 @@
 <section>
 <div>
 <h2>Buttons</h2>
-<p>A view has at most one primary button. When two actions are equal, both are secondary. A label is a verb and its object.</p>
+<p>A view has at most one primary button. When two actions are equal, both are secondary. A label is a verb and its object. An action that cannot be undone is outlined in the failed color, and filled with it only where it asks once more. A busy button says what it is doing, at the same width. A button that cannot be used yet has no fill.</p>
 </div>
 <template data-example="buttons">
 <div class="form31-actions"><button class="form31-button form31-button-primary" type="button">Approve and merge</button><button class="form31-button" type="button">Send back</button><button class="form31-button form31-button-quiet" type="button">Read the diff</button></div>
+<div class="form31-actions"><button class="form31-button form31-button-destructive" type="button">Cancel this change</button><button class="form31-button form31-button-confirm" type="button">Cancel this change</button></div>
+<div class="form31-actions"><button class="form31-button form31-button-primary" type="button" aria-disabled="true" data-pending="true"><span class="form31-button-label">Answer and resume</span><span class="form31-button-busy"><span class="form31-sign form31-sign-running" aria-hidden="true"></span> Resuming</span></button><button class="form31-button form31-button-confirm" type="button" aria-disabled="true" data-pending="true"><span class="form31-button-label">Cancel this change</span><span class="form31-button-busy"><span class="form31-sign form31-sign-running" aria-hidden="true"></span> Cancelling</span></button></div>
+<div class="form31-actions"><button class="form31-button form31-button-primary" type="button" disabled>Approve and merge</button><button class="form31-button" type="button" disabled>Next</button><button class="form31-button form31-button-quiet" type="button" disabled>Read the diff</button></div>
 </template>
 </section>
 
@@ -106,6 +109,63 @@
 <article class="form31-card form31-card-waiting form31-canary"><p class="form31-small">Approval</p><h3 class="form31-card-title">Retry failed invoice exports</h3><p>The checks passed. The reviewer left one note for you to read.</p><div class="form31-actions"><button class="form31-button form31-button-primary" type="button">Review and approve</button></div></article>
 <article class="form31-card form31-card-waiting form31-sheet"><p class="form31-small">Question</p><h3 class="form31-card-title">Round tax per line or per invoice?</h3><div class="form31-actions"><button class="form31-button" type="button">Per line</button><button class="form31-button" type="button">Per invoice</button></div></article>
 <article class="form31-card form31-sheet"><h3 class="form31-card-title">Show tax on draft invoices</h3><p>Approved by J. Alvarez at 10:58 am.</p></article>
+</template>
+</section>
+
+<section>
+<div>
+<h2>Fields and choices</h2>
+<p>The label is above the field, and help or an error is below it. An error says what to enter, and shows after the person leaves the field or sends the form. A value that cannot be changed has no edge. A field is as wide as the value it expects. Radios are for one answer out of a few, each with what follows from it. A checkbox turns one thing on or off.</p>
+</div>
+<template data-example="fields">
+<div class="form31-form-field"><label class="form31-label" for="f-name">Name of the change</label><input class="form31-field" id="f-name" size="30" value="Round tax per line" aria-describedby="f-name-help"><p class="form31-help" id="f-name-help">It is shown in every list.</p></div>
+<div class="form31-form-field"><label class="form31-label" for="f-limit">Most it may spend</label><input class="form31-field" id="f-limit" size="8" value="ten" aria-invalid="true" aria-describedby="f-limit-error"><p class="form31-error" id="f-limit-error"><span class="form31-sign form31-sign-failed" aria-hidden="true"></span> <span>Enter an amount in dollars, such as 25.00.</span></p></div>
+<div class="form31-form-field"><label class="form31-label" for="f-track">Track</label><input class="form31-field" id="f-track" size="20" value="feature" readonly></div>
+<div class="form31-form-field"><label class="form31-label" for="f-note">What should change</label><textarea class="form31-field" id="f-note" rows="3" aria-describedby="f-note-help"></textarea><p class="form31-help" id="f-note-help">The agent reads this before it starts again.</p></div>
+</template>
+<template data-example="choices">
+<fieldset class="form31-group" role="radiogroup"><legend class="form31-label">How should it round?</legend><div class="form31-choice"><label><input type="radio" name="r1" aria-describedby="c-1" checked> Per line</label><p id="c-1">The example in the spec is corrected.</p></div><div class="form31-choice"><label><input type="radio" name="r1" aria-describedby="c-2"> Per invoice</label><p id="c-2">The sentence in the spec is changed.</p></div><div class="form31-choice"><label><input type="radio" name="r1" aria-describedby="c-3" disabled> Not at all</label><p id="c-3">Only for a country without cents.</p></div></fieldset>
+<fieldset class="form31-group" role="radiogroup" aria-invalid="true" aria-describedby="c-error"><legend class="form31-label">Which branch?</legend><div class="form31-choice"><label><input type="radio" name="r2"> main</label></div><div class="form31-choice"><label><input type="radio" name="r2"> release</label></div><p class="form31-error" id="c-error"><span class="form31-sign form31-sign-failed" aria-hidden="true"></span> <span>Pick a branch.</span></p></fieldset>
+<div><label class="form31-check"><input type="checkbox" checked> Tell me when it is done</label></div>
+<div><label class="form31-check"><input type="checkbox"> Show every event</label></div>
+<div><label class="form31-check"><input type="checkbox" disabled> Use the relay</label></div>
+</template>
+</section>
+
+<section class="wide">
+<div>
+<h2>Question</h2>
+<p>For a change that has stopped until the person answers. The reason comes first, beside the card, or above it on a narrow screen. Each answer says what follows from it, and none is picked in advance. Cancel is apart from the card and asks once more in the same place.</p>
+</div>
+<template data-example="question">
+<div class="form31-beside">
+<div class="form31-reason">
+<section><h3>Why it asks</h3><p>The spec and its example give different totals, so either answer breaks one of them.</p>
+<dl class="form31-sources"><div><dt>The spec says</dt><dd>“Tax is rounded on each line of the invoice.”</dd></div><div><dt>Its example shows</dt><dd>Three lines of $3.35 at 7% with $0.70 of tax. Rounded on each line, the tax is $0.69.</dd></div></dl>
+<a href="#spec">Read the whole spec</a></section>
+<section><h3>Where the work stands</h3>
+<dl class="form31-facts"><div><dt>Done</dt><dd>The plan is agreed</dd></div><div><dt>Stopped at</dt><dd>Code, before any file changed</dd></div><div><dt>Spent</dt><dd>$1.90 of $25.00</dd></div></dl>
+<a href="#timeline">See what happened</a></section>
+</div>
+<form class="form31-card form31-card-waiting form31-canary" aria-labelledby="q-title"><h2 class="form31-card-title" id="q-title">Should tax be rounded per line or per invoice?</h2>
+<fieldset class="form31-group" role="radiogroup" aria-labelledby="q-title"><div class="form31-choice"><label><input type="radio" name="q" aria-describedby="q-1"> Per line</label><p id="q-1">The example in the spec is corrected to $0.69.</p></div><div class="form31-choice"><label><input type="radio" name="q" aria-describedby="q-2"> Per invoice</label><p id="q-2">The sentence in the spec is changed, and the plan is checked again.</p></div><div class="form31-choice"><label><input type="radio" name="q" aria-describedby="q-3"> Something else</label><p id="q-3">Say what it should do below.</p></div></fieldset>
+<div class="form31-form-field"><label class="form31-label" for="q-words">Your answer, in your own words</label><textarea class="form31-field" id="q-words" rows="4" aria-describedby="q-words-help"></textarea><p class="form31-help" id="q-words-help">You can leave this empty if you picked an answer above.</p></div>
+<div class="form31-actions"><button class="form31-button form31-button-primary" type="submit">Answer and resume</button></div></form>
+</div>
+<section class="form31-cancel"><h3>You don’t want this change any more?</h3><div><button class="form31-button form31-button-destructive" type="button">Cancel this change</button></div></section>
+</template>
+</section>
+
+<section>
+<div>
+<h2>After an answer or a cancel</h2>
+<p>A busy card keeps its copies until the work starts again. The confirmation takes the place of the cancel button. After a cancel, one plain sheet says what the person did, when, and what was spent.</p>
+</div>
+<template data-example="acted">
+<form class="form31-card form31-card-waiting form31-canary" aria-labelledby="q-title"><h2 class="form31-card-title" id="q-title">Should tax be rounded per line or per invoice?</h2>
+<p>Your answer: Per line</p><div class="form31-actions"><button class="form31-button form31-button-primary" type="button" aria-disabled="true" data-pending="true"><span class="form31-button-label">Answer and resume</span><span class="form31-button-busy"><span class="form31-sign form31-sign-running" aria-hidden="true"></span> Resuming</span></button></div></form>
+<div class="form31-confirm form31-sheet" role="group" aria-labelledby="k-title" aria-describedby="k-text"><h3 id="k-title">Cancel “Round tax per line”?</h3><p id="k-text">Work on it stops for good, and nothing is merged. What happened so far stays in the record.</p><div class="form31-actions"><button class="form31-button form31-button-confirm" type="button">Cancel this change</button><button class="form31-button" type="button">Keep this change</button></div></div>
+<article class="form31-card form31-sheet"><h3 class="form31-card-title">You cancelled this change</h3><p>At 11:20 am. Nothing was merged, and it spent $1.90.</p><a href="#timeline">See what happened</a></article>
 </template>
 </section>
 

@@ -68,10 +68,11 @@ for (const [color, least] of [...text.map((c) => [c, 4.5]), ["canary-edge", 3]])
   });
 }
 
-test("only tokens.css holds a color value, and no corner is rounded", () => {
+test("only tokens.css holds a color value, and only a radio is round", () => {
   for (const name of readdirSync(styles)) {
     const css = read(name).replace(/\/\*[\s\S]*?\*\//g, "");
-    assert.doesNotMatch(css, /border(-\w+)*-radius/, name);
+    // Every corner is square, and a radio is round (0792).
+    assert.doesNotMatch(css.replaceAll("border-radius: 50%", ""), /border(-\w+)*-radius/, name);
     if (name === "tokens.css" || name === "fonts.css") continue;
     assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b|\b(rgba?|hsla?|oklch|oklab)\(/i, name);
   }
